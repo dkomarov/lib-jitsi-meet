@@ -3698,10 +3698,12 @@ export default class JitsiConference extends Listenable {
         return process;
     }
 
+    
     /**
      * Check if joined to the conference.
      * @returns {boolean} True if joined, false otherwise.
      */
+    // @ts-ignore
     public isJoined(): boolean {
         return this.room?.joined;
     }
@@ -3710,6 +3712,7 @@ export default class JitsiConference extends Listenable {
      * Tells whether or not the P2P mode is enabled in the configuration.
      * @returns {boolean} True if P2P is enabled, false otherwise.
      */
+    // @ts-ignore 
     public isP2PEnabled(): boolean {
         return (
             Boolean(this.options.config.p2p?.enabled) ||

@@ -128,14 +128,22 @@ export enum RTCEvents {
     REMOTE_UFRAG_CHANGED = 'rtc.remote_ufrag_changed',
 
     /**
+     * Per-poll selected candidate pair emitted by the {@code StatsCollector} on each stats cycle. The payload is the
+     * source {@code TraceablePeerConnection} and the {@code ISelectedCandidatePairStats}, undefined until ICE selects
+     * a pair. Consumed by {@link MediaConnectivityMonitor} to follow the transport after ICE connects.
+     */
+    SELECTED_CANDIDATE_PAIR_STATS = 'rtc.selected_candidate_pair_stats',
+
+    /**
      * Indicates that sender constraints requested by the bridge for this endpoint have changed.
      */
     SENDER_VIDEO_CONSTRAINTS_CHANGED = 'rtc.sender_video_constraints_changed',
 
     /**
-     * Indicates that a translated audio source started or stopped being sent (forwarded) to this endpoint by
-     * the bridge. The payload is { sourceName, sending, timestamp }; timestamp is an RTP timestamp (48 kHz,
-     * arbitrary origin, wraps at 2^32) — not epoch milliseconds.
+     * Indicates that a synthetic (bridge-injected) audio source started or stopped being sent (forwarded) to
+     * this endpoint by the bridge. The payload is { sourceName, sending, timestamp, kind? }; timestamp is an RTP
+     * timestamp (48 kHz, arbitrary origin, wraps at 2^32) — not epoch milliseconds; kind is 'agent' or
+     * 'translation' when the bridge signals it.
      */
     TRANSLATED_SOURCE_SENDING_CHANGED = 'rtc.translated_source_sending_changed',
 

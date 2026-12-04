@@ -296,6 +296,15 @@ export enum JitsiConferenceEvents {
     LOCK_STATE_CHANGED = 'conference.lock_state_changed',
 
     /**
+     * Indicates that the expected media quality of the active media session, assessed from its ICE establishment,
+     * has changed. Fired while media is being established, e.g. when ICE is slow to connect, only host candidates
+     * could be gathered or ICE failed, once ICE connects with the transport that was selected, and when media stops
+     * after ICE connected (ICE disconnected or failed, or the bridge session ended), until the connection is
+     * restored. The first argument is an {@link IMediaConnectivity}.
+     */
+    MEDIA_CONNECTIVITY_CHANGED = 'conference.mediaConnectivityChanged',
+
+    /**
      * Indicates that the conference had changed to members only enabled/disabled.
      * The first argument of this event is a <tt>boolean</tt> which when set to
      * <tt>true</tt> means that the conference is running in members only mode.
@@ -399,6 +408,22 @@ export enum JitsiConferenceEvents {
     POLL_ANSWER_RECEIVED = 'conference.pollAnswerReceived',
 
     /**
+     * A poll was closed, thus it does not take answers anymore. The listener receives the message of the polls
+     * component: {
+     *     pollId: string,       // the id of the closed poll
+     *     senderId?: string,    // the occupant id of the participant that closed it
+     *     answers?: Array<{     // the server's copy of the results, sent only where the client may not have them,
+     *         name: string,     // i.e. to visitors, whose node learns about the close from the main prosody;
+     *         voters?: Array<{  // when present it is the authoritative final result and replaces the local one
+     *             id: string,
+     *             name?: string
+     *         }>
+     *     }>
+     * }
+     */
+    POLL_CLOSED = 'conference.pollClosed',
+
+    /**
      * A new poll was received or a poll is loaded from the history.
      */
     POLL_RECEIVED = 'conference.pollReceived',
@@ -448,6 +473,15 @@ export enum JitsiConferenceEvents {
      * Indicates that DTMF support changed.
      */
     SUSPEND_DETECTED = 'conference.suspendDetected',
+
+    /**
+     * Indicates that a synthetic (bridge-injected) audio source started or stopped sending — e.g. a
+     * translated stream or a voice agent's audio. The listener receives { sourceName, sending, timestamp, kind }:
+     * timestamp is an RTP timestamp (48 kHz, wraps at 2^32) — not epoch ms; kind is 'agent' or 'translation'
+     * when the bridge classified the source (see {@link JitsiConference#getSyntheticSourceKind}) and undefined
+     * otherwise.
+     */
+    SYNTHETIC_SOURCE_SENDING_CHANGED = 'conference.syntheticSourceSendingChanged',
 
     /**
      * Event indicates that local user is talking while he muted himself
@@ -500,6 +534,9 @@ export enum JitsiConferenceEvents {
      * Indicates that a translated audio source started or stopped being forwarded to the local endpoint. The
      * listener receives { sourceName, sending, timestamp }; timestamp is an RTP timestamp (48 kHz, wraps at
      * 2^32) — not epoch ms.
+     *
+     * @deprecated Use {@link SYNTHETIC_SOURCE_SENDING_CHANGED}: the event fires for every synthetic source
+     * (translated audio, voice agents), not only translations. Both events currently carry the same payload.
      */
     TRANSLATED_SOURCE_SENDING_CHANGED = 'conference.translatedSourceSendingChanged',
 
